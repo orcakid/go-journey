@@ -21,8 +21,13 @@ func main() {
 
 	count := make(map[string]int)
 	text := string(data)
-	textSlise := strings.Split(text, " ")
+	textSlise := strings.Fields(text)
 	for _, w := range textSlise {
+		w = strings.Trim(w, ".,!?;:\"()[]{}«»—-")
+		w = strings.ToLower(w)
+		if w == "" {
+			continue
+		}
 		count[w] += 1
 	}
 
@@ -36,10 +41,11 @@ func main() {
 		return sliceWords[i].Count > sliceWords[j].Count
 	})
 
-	fmt.Println("Top of 10 popular words or letters or symbols in this text:")
-	for i := range 11 {
-		fmt.Printf("Слово: %s = %d\n", sliceWords[i].Word, sliceWords[i].Count)
+	fmt.Println("Top of 10 popular wordsin this text:")
+	limit := min(10, len(sliceWords))
 
+	for i := range limit {
+		fmt.Printf("Слово: %s = %d\n", sliceWords[i].Word, sliceWords[i].Count)
 	}
 
 }
