@@ -13,7 +13,11 @@ type sortWords struct {
 }
 
 func main() {
-	data, err := os.ReadFile("C:/Users/luvnda/Desktop/go_journey/01-logstat/text.txt")
+	if len(os.Args) == 1 {
+		fmt.Println("не передали аргумент")
+		return
+	}
+	data, err := os.ReadFile(os.Args[1])
 	if err != nil {
 		fmt.Println("не удалось открыть файл, ошибка", err)
 		return
@@ -47,5 +51,7 @@ func main() {
 	for i := range limit {
 		fmt.Printf("Слово: %s = %d\n", sliceWords[i].Word, sliceWords[i].Count)
 	}
+
+	fmt.Println(os.Args[1])
 
 }
